@@ -1,0 +1,5 @@
+.scan-store{display:none}
+@media screen and (min-width:900px){
+ .scan-store:not([hidden]){display:flex;align-items:center;gap:14px;margin:18px 0;max-width:380px;font:600 .97rem/1.55 system-ui,sans-serif;color:#2e5944}
+ .scan-store img{display:block;width:147px;height:147px;flex:none;background:white;box-shadow:0 3px 15px #163c230d;border-radius:8px}
+}
