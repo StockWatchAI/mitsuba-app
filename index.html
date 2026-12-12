@@ -329,6 +329,7 @@ footer .lang { margin-left: auto; }
   .btn, .companion { transition: none; }
 }
 </style>
+<link rel="stylesheet" href="assets/scan.css">
 </head>
 <body>
 
@@ -367,6 +368,7 @@ footer .lang { margin-left: auto; }
         </a>
         <span class="cta-note" data-i18n="hero.note">Free download · No account · Journal offline</span>
       </div>
+      <div class="scan-store"><img src="assets/qr-desktop-en.svg" alt="" width="147" height="147"><span data-i18n="hero.scan">Scan with your iPhone camera to open the App Store.</span></div>
       <p class="release-note"><a class="guide-link" href="three-good-things-examples.html" data-i18n="how.examples">Try 9 gratitude journal examples</a><br><a id="prompts" class="guide-link" href="journal-prompt-generator.html" data-i18n="how.prompts">Pick a random journal prompt</a></p>
     </div>
     <div class="hero-visual">
@@ -404,7 +406,7 @@ footer .lang { margin-left: auto; }
       </div>
     </div>
 
-    <p><a class="guide-link" href="three-good-things-examples.html" data-i18n="how.examples">Try 9 gratitude journal examples</a></p>
+    <p><a class="guide-link" href="three-good-things-examples.html" data-i18n="how.examples">Try 9 gratitude journal examples</a><br><a class="guide-link" id="weekly" href="printable-gratitude-journal.html" data-i18n="how.weekly">Print a free 7-day gratitude journal</a></p>
     <p class="after-note" data-i18n="how.note">Afterward there's one optional tap: how do you feel? Five faces and a Skip button. Your companion answers either way.</p>
   </div>
 </section>
@@ -624,12 +626,12 @@ var I18N = {
     "nav.companions": "キャラクター",
     "nav.privacy": "プライバシー",
     "nav.faq": "よくある質問",
-    "hero.eyebrow": "感謝日記と、今日の自分への小さなケア",
-    "hero.title": "今日のいいことを3つ。<br>小さなケアをひとつ。",
-    "hero.lead": "5人のキャラクターと今日のよかったことを見つけて、植物を育てよう。今の自分に合う小さなケアも選べます。連続記録も、書けなかった日の減点もありません。",
+    "hero.eyebrow": "iPhoneの感謝日記「みつば」",
+    "hero.title": "3つのいいことを、<br>小さな庭に。",
+    "hero.lead": "「帰り道、猫が隣を歩いてくれた」。そんな一行から始める感謝日記です。書いた日に庭が育ち、休んでも植物は枯れません。",
     "hero.cta": "App Store でダウンロード",
     "hero.cta.soon": "まもなく App Store に登場",
-    "hero.note": "無料 · アカウント不要 · 機内モードでも動く",
+    "hero.note": "登録不要 · 無料（アプリ内課金あり）",
     "hero.bubble": "今日のいいこと、ひとつめ！おしえて！",
     "how.eyebrow": "ある夜の流れ",
     "how.title": "白紙とにらめっこしません。",
@@ -641,6 +643,8 @@ var I18N = {
     "how.s3.title": "育つのを見る。",
     "how.s3.body": "書いた日は、植物が目の前で開花に近づきます。ヒナがそれを教えてくれます。今日はここまで。また明日。",
     "how.prompts": "日記のお題をひとつ引く",
+    "hero.scan": "iPhoneのカメラで読み取ると、App Storeが開きます。",
+    "how.weekly": "感謝日記の無料テンプレート（7日分）",
     "how.examples": "「3つのいいこと」の書き方と記入例",
     "how.note": "そのあとに1タップだけ、「今の気分は？」。5つの顔とスキップ。どちらを選んでもキャラクターがひとこと返します。",
     "hard.eyebrow": "書きたくない日のために",
@@ -719,7 +723,7 @@ var I18N = {
     "foot.privacy": "プライバシーポリシー",
     "foot.support": "サポート",
     "meta.title": "みつば — 3つのいいことと小さなケア",
-    "meta.description": "今日のいいことを3つ書いて、小さなケアをひとつ。5人のキャラクターと、写実的なタネから育つ20種類の基本植物。連続記録は不要です。",
+    "meta.description": "「3つのいいこと」を書くと庭が育つiPhoneの感謝日記。何日休んでも植物は枯れません。登録不要で、オフラインで日記を書けます。",
     "nav.care": "小さなケア",
     "garden.new.title": "写実的なタネから育つ、新しい8種類",
     "garden.swaps": "成長前のタネは3回まで無料で交換できます。Botanical Seedsを購入すると、交換が無制限になり、珍しい植物3種類も追加されます。",
@@ -776,6 +780,7 @@ var I18N = {
     "how.s3.title": "자라는 걸 지켜봐요.",
     "how.s3.body": "쓴 날마다 식물이 눈앞에서 꽃에 가까워져요. 히나가 알려 줘요. 오늘은 여기까지, 내일 또 만나요.",
     "how.prompts": "일기 주제 뽑기 (영어)",
+    "how.weekly": "7일 감사 일기 인쇄용 양식 (영어)",
     "how.examples": "좋은 일 세 가지 작성 예시 (일본어)",
     "how.note": "그 뒤에 딱 한 번, '지금 기분은?' 다섯 개의 얼굴과 건너뛰기 버튼. 무엇을 골라도 친구가 한마디 건네요.",
     "hard.eyebrow": "쓰고 싶지 않은 날을 위해",
@@ -911,6 +916,7 @@ var I18N = {
     "how.s3.title": "看著它長大。",
     "how.s3.body": "每寫一天，植物就在你眼前更接近開花。Hina 會告訴你。今天到此為止，明天見。",
     "how.prompts": "隨機日記題目（英文）",
+    "how.weekly": "七天感恩日記列印版（英文）",
     "how.examples": "「三件好事」寫作範例（日文）",
     "how.note": "之後只有一次輕點：現在心情如何？五張臉和一個「略過」。不管選哪個，夥伴都會回你一句。",
     "hard.eyebrow": "留給不想寫的日子",
@@ -1055,8 +1061,12 @@ function applyLang(lang) {
     el.innerHTML = (k in dict) ? dict[k] : ORIGINAL[k];
   });
   document.documentElement.lang = lang;
+  document.getElementById("weekly").href = lang === "ja" ? "kansha-nikki-template.html" : "printable-gratitude-journal.html";
+  var scan = document.querySelector(".scan-store");
+  scan.hidden = !APP_STORE_LIVE || (lang !== "ja" && lang !== "en");
+  if (!scan.hidden) scan.querySelector("img").src = "assets/qr-desktop-" + lang + ".svg";
   document.getElementById("prompts").href = lang === "ja" ? "nikki-odai.html" : "journal-prompt-generator.html";
-  document.querySelectorAll(".guide-link:not(#prompts)").forEach(function (link) {
+  document.querySelectorAll('.guide-link[data-i18n="how.examples"]').forEach(function (link) {
     link.href = lang === "en" ? "three-good-things-examples.html" : "three-good-things.html";
   });
   document.querySelectorAll("img[data-shot]").forEach(function (img) {
