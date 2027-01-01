@@ -54,7 +54,7 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
   </nav>
 
   <h2 id="ja">日本語</h2>
-  <p class="updated">最終更新日：2026年12月24日</p>
+  <p class="updated">最終更新日：2027年1月2日</p>
   <div class="card">
     <p>みつばは日記を端末内に保存します。クラウドAIは任意の機能で、同意した場合だけ文章をAWSへ送信します。以下のクラウドAIに関する説明は2.1.0（ビルド9）以降に適用します。以前の端末内AIの同意を、外部送信への同意として扱うことはありません。</p>
     <h3>保存する情報</h3>
@@ -67,6 +67,10 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
     <p>会話では入力文・直近の会話・話題にした記録、お便りでは対象期間（週、2.21.0以降は月・年も）の「3つのいいこと」の文章と日付、対象期間および基準日を送ります。文章が多い場合は各日の抜粋を送ります。表示言語とキャラも送ります。写真、気分の点数、ケア履歴、こころのノートは送りません。</p>
     <p>中継サーバーでは本文と返答を保存しません。不正利用防止のため匿名の認証IDを使い、IDのハッシュと利用回数を短期間保存します。AIは間違うことがあります。利用にはインターネット接続が必要です。</p>
     <p>週のお便りの自動作成は別の設定です。有効な場合はアプリを開いたときに対象週の文章を送ります。月・年のお便りは、クラウドAIに同意し、利用者が作成を明示的に依頼したときだけ対象期間の文章を送ります。月・年の画面を開くだけでは送信しません。設定でクラウドAIをオフにすると、その後の送信を止められます。</p>
+    <h3>わたしの絵本（みつば iOS版 3.0.0以降）</h3>
+    <p>原文のまま作る場合と、対応端末で端末のAIを選んだ場合、絵本の作成に使う文章は端末の外へ送りません。見本を読んだり、行を選んだりするだけでも送信しません。</p>
+    <p>クラウドAIの利用に同意し、送信して作成するボタンを押したときだけ、選んだ「3つのいいこと」の文章、表示言語、相棒の情報をみつばの中継サーバー経由で日本国内のAmazon Bedrockに送ります。選んだ文章に含まれる情報も送られます。日記の日付、写真、気分の点数、こころのノートは送りません。挿絵はアプリに収録した素材です。</p>
+    <p>絵本は端末に保存し、JSON・テキストの書き出しには題名と本文が含まれます。絵本だけを削除しても日記は残ります。使った行の変更・削除、元の日記の削除、または「ぜんぶ消す」で該当する絵本も削除されます。</p>
     <h3>処理・保持・セキュリティ</h3>
     <p>通信はHTTPSで暗号化します。Amazon BedrockのClaude Sonnet 4.6を東京・大阪のリージョンで呼び出します。中継API・モデルの本文ログは無効で、日記本文と返答をサーバーのデータベースに保存しません。AWSの認証サービスは匿名の認証IDを管理します。中継サービスはそのIDのハッシュ、日別利用回数、再送防止用IDを保存し、約48時間の有効期限後に自動削除します。削除処理には数日かかる場合があります。通信に伴いAWSはIPアドレス等を処理します。広告、追跡、外部解析SDKは使いません。</p>
     <h3>写真・通知・購入</h3>
@@ -84,7 +88,7 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
   </div>
 
   <h2 id="en">English</h2>
-  <p class="updated">Last updated: December 24, 2026</p>
+  <p class="updated">Last updated: January 2, 2027</p>
   <div class="card">
     <p>Mitsuba stores your journal on your device. Cloud AI is optional and sends text to AWS only after you agree. The cloud AI terms below apply to version 2.1.0 (build 9) and later. Previous consent to on-device AI does not authorize cloud transmission.</p>
     <h3>Stored information</h3>
@@ -97,6 +101,10 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
     <p>Chat sends your message, recent conversation and the journal text being discussed. Letters send the text and dates of Three Good Things entries for the relevant period (a week, or a month or year from version 2.21.0), the period and the reference date. Longer entries may be sent as excerpts from each recorded day. Your language and character selection are also sent. Photos, mood scores, small care history and Mind Notes are not sent.</p>
     <p>Our gateway does not store message text or replies. An anonymous authentication ID is used to prevent misuse; a hash of that ID and usage counts are stored briefly. AI can make mistakes. An internet connection is required.</p>
     <p>Automatic weekly letters are a separate setting. When enabled, the selected week’s text is sent when you open the app. Monthly and yearly letters send text from the selected period only after you have agreed to cloud AI and explicitly request a letter. Simply opening the month or year view does not send that text. Turn off cloud AI in Settings to stop future requests.</p>
+    <h3>My picture book (Mitsuba for iOS 3.0.0 and later)</h3>
+    <p>When you use your original words or choose on-device AI on a supported device, the text used to make the book stays on your device. Reading the sample or selecting lines does not send them anywhere.</p>
+    <p>Only after you consent to cloud AI and tap the button to send and create do we send the selected Three Good Things text, display language and companion information through Mitsuba’s gateway to Amazon Bedrock in Japan. This includes anything written in those lines. We exclude the entry date, photos, mood scores and Mind Notes. Illustrations come with the app.</p>
+    <p>Books are stored on your device. JSON and text exports include book titles and text. Deleting a book leaves your journal intact. Editing or deleting a source line, deleting its entry or using Delete All also removes the associated book.</p>
     <h3>Processing, retention and security</h3>
     <p>Transport uses HTTPS encryption. Amazon Bedrock Claude Sonnet 4.6 runs in the Tokyo and Osaka regions. Gateway and model content logging are disabled; journal text and replies are not stored in our server database. AWS authentication services manage an anonymous authentication ID. Our gateway stores a hash of that ID, daily usage counts and replay-prevention IDs, with expiration after about 48 hours. Automatic deletion may take a few more days. AWS processes network information such as IP addresses when providing the service. We use no advertising, tracking or external analytics SDKs.</p>
     <h3>Photos, notifications and purchases</h3>
@@ -114,7 +122,7 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
   </div>
 
   <h2 id="ko">한국어</h2>
-  <p class="updated">최종 업데이트: 2026년 12월 24일</p>
+  <p class="updated">최종 업데이트: 2027년 1월 2일</p>
   <div class="card">
     <p>미츠바는 일기를 기기에 저장합니다. 클라우드 AI는 선택 기능이며 동의한 경우에만 글을 AWS로 전송합니다. 아래 클라우드 AI 설명은 2.1.0(빌드 9) 이후에 적용됩니다. 이전 기기 내 AI 동의는 외부 전송 동의로 취급하지 않습니다.</p>
     <h3>저장 정보</h3>
@@ -127,6 +135,10 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
     <p>대화에서는 입력한 글, 최근 대화, 이야기 중인 기록을 보냅니다. 편지에서는 해당 기간(주 단위, 2.21.0부터는 월·연 단위도 포함)의 좋은 일 세 가지 기록 내용과 날짜, 대상 기간 및 기준일을 보냅니다. 기록이 길면 각 날짜의 글에서 일부를 발췌하여 보냅니다. 표시 언어와 캐릭터도 전송합니다. 사진, 기분 점수, 작은 돌봄 기록과 마음 노트는 보내지 않습니다.</p>
     <p>중계 서버는 본문과 답장을 저장하지 않습니다. 오용 방지를 위해 익명 인증 ID를 사용하고, ID의 해시와 이용 횟수를 짧은 기간 보관합니다. AI는 틀릴 수 있으며 인터넷 연결이 필요합니다.</p>
     <p>주간 편지 자동 생성은 별도 설정입니다. 켜 두면 앱을 열 때 해당 주의 글을 보냅니다. 월간·연간 편지는 클라우드 AI에 동의하고 사용자가 명시적으로 편지 작성을 요청할 때만 해당 기간의 글을 전송합니다. 월·연 화면을 열기만 해서는 전송하지 않습니다. 설정에서 클라우드 AI를 끄면 이후 전송을 멈출 수 있어요.</p>
+    <h3>나의 그림책 (미츠바 iOS 버전 3.0.0 이상)</h3>
+    <p>원문 그대로 만들거나 지원 기기에서 기기 내 AI를 선택하면 그림책에 쓰는 글은 기기 밖으로 전송되지 않아요. 예시를 읽거나 글을 선택하기만 해도 전송되지 않아요.</p>
+    <p>클라우드 AI 사용에 동의하고 선택한 글을 AI로 보내 만드는 버튼을 누를 때만 선택한 ‘좋은 일 세 가지’의 글, 표시 언어, 친구 정보를 미츠바 중계 서버를 거쳐 일본 내 Amazon Bedrock으로 보내요. 선택한 글 안의 정보도 전송돼요. 일기 날짜, 사진, 기분 점수, 마음 노트는 보내지 않아요. 삽화는 앱에 포함되어 있어요.</p>
+    <p>그림책은 기기에 저장되며 JSON과 텍스트 내보내기에 제목과 본문이 포함돼요. 그림책만 지우면 원래 일기는 남아요. 그림책에 사용한 글을 수정하거나 삭제할 때, 원래 일기를 지울 때, 또는 모두 삭제할 때 해당 그림책도 삭제돼요.</p>
     <h3>처리, 보관 및 보안</h3>
     <p>HTTPS로 통신을 암호화합니다. Amazon Bedrock의 Claude Sonnet 4.6을 도쿄·오사카 리전에서 호출합니다. 중계 API 및 모델의 본문 로그는 꺼져 있으며 일기와 답장을 서버 데이터베이스에 저장하지 않습니다. AWS 인증 서비스는 익명 인증 ID를 관리합니다. 중계 서비스는 해당 ID의 해시, 일별 이용 횟수, 중복 요청 방지 ID를 저장하며 약 48시간 후 만료됩니다. 자동 삭제는 며칠 더 걸릴 수 있습니다. AWS는 서비스 제공 시 IP 주소 등의 네트워크 정보를 처리합니다. 광고, 추적, 외부 분석 SDK는 사용하지 않습니다.</p>
     <h3>사진, 알림 및 구매</h3>
@@ -144,7 +156,7 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
   </div>
 
   <h2 id="zh">繁體中文</h2>
-  <p class="updated">最後更新：2026年12月24日</p>
+  <p class="updated">最後更新：2027年1月2日</p>
   <div class="card">
     <p>Mitsuba 將日記儲存在裝置上。雲端 AI 為選用功能，僅在同意後將文字傳送至 AWS。以下雲端 AI 說明適用於 2.1.0（組建 9）及之後版本。過去對裝置端 AI 的同意不會視為外部傳送的同意。</p>
     <h3>儲存的資訊</h3>
@@ -157,6 +169,10 @@ footer { margin-top: 64px; color: var(--mist); font-size: 13px; }
     <p>聊天時會傳送你輸入的文字、近期對話及討論中的日記。來信會傳送該期間（每週，自 2.21.0 版本起也包括每月及每年）的三件好事日記文字與日期、所選期間及基準日期。內容較多時，會節錄各日的文字。也會傳送顯示語言與角色選擇。不會傳送照片、心情分數、小小照顧紀錄或心情筆記。</p>
     <p>中繼伺服器不儲存本文與回覆。為防止濫用，我們會使用匿名驗證 ID，並短期保留 ID 的雜湊值與使用次數。AI 可能出錯，使用時需要網路連線。</p>
     <p>每週來信自動生成功能需另外設定。啟用後，開啟 App 時會傳送該週的文字。每月及年度來信僅在同意使用雲端 AI 並明確請求產生來信時，才會傳送所選期間的文字。只開啟月或年畫面不會傳送該期間的文字。在設定中關閉雲端 AI，即可停止之後的傳送。</p>
+    <h3>我的繪本（Mitsuba iOS 版 3.0.0 起）</h3>
+    <p>使用原文製作或在支援的裝置上選擇裝置端 AI 時，製作繪本的文字會留在裝置上。單純閱讀範例或選取文字也不會傳送資料。</p>
+    <p>只有在你同意使用雲端 AI 並按下「將所選文字傳給 AI 製作」後，才會將選取的「三件好事」文字、顯示語言和夥伴資訊透過 Mitsuba 中繼伺服器傳送到日本境內的 Amazon Bedrock。所選文字中寫下的資訊也會傳送。不傳送日記日期、照片、心情分數或心情筆記。插圖為 App 內建素材。</p>
+    <p>繪本儲存在裝置上。JSON 和文字匯出檔包含書名和內文。只刪除繪本會保留原本的日記。修改或刪除用來製作繪本的文字、刪除原始日記或使用全部刪除功能，也會移除相關繪本。</p>
     <h3>處理、保留與安全</h3>
     <p>使用 HTTPS 加密傳輸，透過東京及大阪區域呼叫 Amazon Bedrock 的 Claude Sonnet 4.6。中繼 API 與模型的內容日誌均已停用，伺服器資料庫不儲存日記本文或回覆。AWS 驗證服務管理匿名驗證 ID。中繼服務會儲存該 ID 的雜湊值、每日使用次數與防重播 ID，約 48 小時後到期，自動刪除可能需要再等數天。AWS 提供服務時會處理 IP 位址等網路資訊。不使用廣告、追蹤或外部分析 SDK。</p>
     <h3>照片、通知與購買</h3>
